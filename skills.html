@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Skills</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+/* Background */
+
+body{
+background:#000;
+color:white;
+min-height:100vh;
+}
+
+/* Navbar */
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 80px;
+background:#0a0a0a;
+}
+
+.logo{
+font-size:26px;
+color:#a78bfa;
+}
+
+.menu{
+display:flex;
+list-style:none;
+}
+
+.menu li{
+margin-left:30px;
+}
+
+.menu li a{
+text-decoration:none;
+color:#d1d5db;
+font-weight:bold;
+transition:0.3s;
+}
+
+.menu li a:hover{
+color:#a78bfa;
+}
+
+
+/* Skills Section */
+
+.skills{
+padding:80px;
+text-align:center;
+}
+
+.skills h1{
+font-size:44px;
+margin-bottom:60px;
+color:#a78bfa;
+}
+
+
+/* Skills Grid */
+
+.skill-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:40px;
+max-width:900px;
+margin:auto;
+}
+
+
+/* Skill Card */
+
+.skill-card{
+background:#111;
+padding:35px;
+border-radius:15px;
+border:1px solid #222;
+box-shadow:0 0 25px rgba(0,0,0,0.8);
+transition:0.3s;
+}
+
+.skill-card:hover{
+transform:translateY(-10px);
+box-shadow:0 0 20px rgba(167,139,250,0.6);
+}
+
+.skill-card h2{
+margin-bottom:15px;
+color:#a78bfa;
+font-size:24px;
+}
+
+.skill-card p{
+color:#cbd5e1;
+line-height:1.7;
+font-size:17px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+<h2 class="logo">MyPortfolio</h2>
+
+<ul class="menu">
+<li><a href="index.html">Home</a></li>
+</ul>
+
+</nav>
+
+
+<section class="skills">
+
+<h1>My Skills</h1>
+
+<div class="skill-container">
+
+<div class="skill-card">
+<h2>HTML</h2>
+<p>Experienced in creating structured web pages using semantic HTML.</p>
+</div>
+
+<div class="skill-card">
+<h2>CSS</h2>
+<p>Skilled in designing responsive and attractive web layouts.</p>
+</div>
+
+<div class="skill-card">
+<h2>JavaScript</h2>
+<p>Basic knowledge of adding interactivity and dynamic features to websites.</p>
+</div>
+
+<div class="skill-card">
+<h2>Python</h2>
+<p>Knowledge of programming concepts and problem solving using Python.</p>
+</div>
+
+<div class="skill-card">
+<h2>Java</h2>
+<p>Understanding of object-oriented programming using Java.</p>
+</div>
+
+</div>
+
+</section>
+
+</body>
+</html>

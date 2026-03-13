@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Portfolio</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+/* Background */
+
+body{
+background:#000;
+color:white;
+min-height:100vh;
+}
+
+/* Navbar */
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 80px;
+background:#0a0a0a;
+}
+
+.logo{
+font-size:26px;
+color:#a78bfa;
+}
+
+.menu{
+display:flex;
+list-style:none;
+}
+
+.menu li{
+margin-left:30px;
+}
+
+.menu li a{
+text-decoration:none;
+color:#d1d5db;
+font-weight:bold;
+transition:0.3s;
+}
+
+.menu li a:hover{
+color:#a78bfa;
+}
+
+/* Home Layout */
+
+.home{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:120px;
+padding:80px;
+}
+
+/* Profile Card */
+
+.profile-card{
+background:#111;
+padding:40px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 0 30px rgba(0,0,0,0.9);
+border:1px solid #222;
+}
+
+/* Bigger Image */
+
+.profile-card img{
+width:260px;
+height:260px;
+border-radius:50%;
+border:5px solid #a78bfa;
+object-fit:cover;
+margin-bottom:20px;
+}
+
+/* Name under image */
+
+.profile-card h2{
+font-size:26px;
+margin-bottom:5px;
+}
+
+.profile-card p{
+font-size:18px;
+color:#9ca3af;
+}
+
+/* Text Section */
+
+.home-text{
+max-width:600px;
+}
+
+/* Bigger Heading */
+
+.home-text h1{
+font-size:56px;
+margin-bottom:15px;
+}
+
+.home-text span{
+color:#a78bfa;
+}
+
+/* Role */
+
+.role{
+font-size:24px;
+color:#9ca3af;
+margin-bottom:20px;
+}
+
+/* About */
+
+.about{
+font-size:18px;
+line-height:1.8;
+color:#cbd5e1;
+margin-bottom:25px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+<h2 class="logo">MyPortfolio</h2>
+
+<ul class="menu">
+<li><a href="index.html">Home</a></li>
+</ul>
+
+</nav>
+
+
+<section class="home">
+
+<div class="profile-card">
+<img src="v.jpg" alt="profile">
+<h2>Vyshnavi K.J</h2>
+<p>Computer Science Student</p>
+</div>
+
+
+<div class="home-text">
+
+<h1>Hello, I'm <span>Vyshnavi</span></h1>
+
+<p class="role">Future Software Developer</p>
+
+<p class="about">
+I am a Computer Science student passionate about web development and
+technology. I enjoy creating websites, learning new programming
+languages, and improving my technical skills every day.
+</p>
+
+</div>
+
+</section>
+
+</body>
+</html>
