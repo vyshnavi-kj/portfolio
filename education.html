@@ -1,159 +1,64 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Education</title>
 
-<style>
-
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Arial, sans-serif;
-}
-
-/* Background */
-
-body{
-background:#000;
-color:white;
-min-height:100vh;
-}
-
-/* Navbar */
-
-nav{
-display:flex;
-justify-content:space-between;
-align-items:center;
-padding:20px 80px;
-background:#0a0a0a;
-}
-
-.logo{
-font-size:26px;
-color:#a78bfa;
-}
-
-.menu{
-display:flex;
-list-style:none;
-}
-
-.menu li{
-margin-left:30px;
-}
-
-.menu li a{
-text-decoration:none;
-color:#d1d5db;
-font-weight:bold;
-transition:0.3s;
-}
-
-.menu li a:hover{
-color:#a78bfa;
-}
-
-/* Education Section */
-
-.education{
-padding:80px;
-text-align:center;
-}
-
-.education h1{
-font-size:44px;
-margin-bottom:60px;
-color:#a78bfa;
-}
-
-/* Education Grid */
-
-.edu-container{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-gap:40px;
-max-width:900px;
-margin:auto;
-}
-
-/* Education Card */
-
-.edu-card{
-background:#111;
-padding:35px;
-border-radius:15px;
-border:1px solid #222;
-box-shadow:0 0 25px rgba(0,0,0,0.8);
-transition:0.3s;
-}
-
-.edu-card:hover{
-transform:translateY(-10px);
-box-shadow:0 0 20px rgba(167,139,250,0.6);
-}
-
-.edu-card h2{
-margin-bottom:15px;
-color:#a78bfa;
-font-size:24px;
-}
-
-.edu-card p{
-color:#cbd5e1;
-line-height:1.7;
-font-size:17px;
-}
-
-</style>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
 </head>
 
-<body>
+<body class="bg-light text-dark">
+<nav class="navbar navbar-expand-lg navbar-dark px-5" style="background-color:#8B4513;">
+<div class="container-fluid">
 
-<!-- Navigation -->
+<a class="navbar-brand fw-bold text-white" href="#">MyPortfolio</a>
 
-<nav>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+<span class="navbar-toggler-icon"></span>
+</button>
 
-<h2 class="logo">MyPortfolio</h2>
-
-<ul class="menu">
-<li><a href="index.html">Home</a></li>
-</ul>
-
-</nav>
-
-
-<!-- Education Section -->
-
-<section class="education">
-
-<h1>My Education</h1>
-
-<div class="edu-container">
-
-<div class="edu-card">
-<h2>Bachelor Degree</h2>
-<p>
-B.Sc Computer Science<br>
-De Paul Institute of Science and Technology, Angamaly<br>
-2022 - 2027
-</p>
+<div class="collapse navbar-collapse justify-content-end" id="navMenu">
+<div class="navbar-nav">
+<a class="nav-link text-white" href="index.html">Home</a>
+<a class="nav-link text-white" href="education.html">Education</a>
+      <a class="nav-link text-white" href="skills.html">Skills</a>
+      <a class="nav-link text-white" href="projects.html">Projects</a>
+      <a class="nav-link text-white" href="contact.html">Contact</a>
+</div>
 </div>
 
-<div class="edu-card">
-<h2>Higher Secondary</h2>
-<p>
-Plus Two<br>
-St Joseph HSS Chengal<br>
-2018 - 2020
+</div>
+</nav>
+<section class="container py-5 text-center">
+
+<h1 class="text-primary mb-5">My Education</h1>
+
+<div class="row justify-content-center g-4">
+
+<div class="col-md-5">
+<div class="card shadow h-100">
+
+<div class="card-body">
+
+<h4 class="card-title text-primary">Integrated MCA (IMCA)</h4>
+
+<p class="card-text text-secondary">
+Currently studying Integrated MCA<br>
+4th Year Student<br>
+College: DIST College
 </p>
+
+</div>
+
+</div>
 </div>
 
 </div>
 
 </section>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>

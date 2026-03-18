@@ -1,146 +1,61 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Projects</title>
 
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
 <style>
-
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Arial, sans-serif;
-}
-
-/* Background */
-
 body{
-background:#000;
-color:white;
-min-height:100vh;
+    background-image: url('car.jpg'); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
 }
-
-/* Navbar */
-
-nav{
-display:flex;
-justify-content:space-between;
-align-items:center;
-padding:20px 80px;
-background:#0a0a0a;
-}
-
-.logo{
-font-size:26px;
-color:#a78bfa;
-}
-
-.menu{
-display:flex;
-list-style:none;
-}
-
-.menu li{
-margin-left:30px;
-}
-
-.menu li a{
-text-decoration:none;
-color:#d1d5db;
-font-weight:bold;
-transition:0.3s;
-}
-
-.menu li a:hover{
-color:#a78bfa;
-}
-
-/* Project Section */
-
-.project{
-padding:80px;
-text-align:center;
-}
-
-.project h1{
-font-size:44px;
-margin-bottom:50px;
-color:#a78bfa;
-}
-
-/* Project Container */
-
-.project-container{
-max-width:900px;
-margin:auto;
-}
-
-/* Project Card */
-
-.project-card{
-background:#111;
-padding:40px;
-border-radius:15px;
-border:1px solid #222;
-box-shadow:0 0 25px rgba(0,0,0,0.8);
-transition:0.3s;
-text-align:left;
-}
-
-.project-card:hover{
-transform:translateY(-10px);
-box-shadow:0 0 20px rgba(167,139,250,0.6);
-}
-
-.project-card h2{
-color:#a78bfa;
-margin-top:20px;
-margin-bottom:10px;
-font-size:24px;
-}
-
-.project-card p{
-color:#cbd5e1;
-line-height:1.7;
-margin-bottom:15px;
-font-size:17px;
-}
-
-.project-card ul{
-margin-left:20px;
-color:#cbd5e1;
-line-height:1.7;
-font-size:17px;
-}
-
 </style>
 
 </head>
 
-<body>
+<body class="text-dark">
+<nav class="navbar navbar-expand-lg navbar-dark px-5" style="background-color:#8B4513;">
+<div class="container-fluid">
 
-<nav>
+<a class="navbar-brand fw-bold text-white" href="#">MyPortfolio</a>
 
-<h2 class="logo">MyPortfolio</h2>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+<span class="navbar-toggler-icon"></span>
+</button>
 
-<ul class="menu">
-<li><a href="index.html">Home</a></li>
-</ul>
+<div class="collapse navbar-collapse justify-content-end" id="navMenu">
+<div class="navbar-nav">
+<a class="nav-link text-white" href="index.html">Home</a>
+<a class="nav-link text-white" href="education.html">Education</a>
+      <a class="nav-link text-white" href="skills.html">Skills</a>
+      <a class="nav-link text-white" href="projects.html">Projects</a>
+      <a class="nav-link text-white" href="contact.html">Contact</a>
+</div>
+</div>
 
+</div>
 </nav>
+<section class="container py-5">
 
+<h1 class="text-primary text-center mb-5">My Project</h1>
 
-<section class="project">
+<div class="row justify-content-center">
 
-<h1>My Project</h1>
+<div class="col-md-10">
 
-<div class="project-container">
+<div class="card shadow">
 
-<div class="project-card">
+<div class="card-body">
 
-<h2>Mini Project: MVD Fine System</h2>
+<h3 class="text-primary mb-3">Mini Project: MVD Fine System</h3>
 
-<h2>Project Overview</h2>
+<h5 class="text-info mt-4">Project Overview</h5>
 
 <p>
 The MVD Fine System is a web-based application developed to manage and track 
@@ -149,7 +64,8 @@ The main objective of this project is to simplify the process of recording
 traffic violations, calculating fines, and maintaining records of offenders.
 </p>
 
-<h2>Purpose of the Project</h2>
+
+<h5 class="text-info mt-4">Purpose of the Project</h5>
 
 <p>
 The purpose of the MVD Fine System is to reduce manual work and improve the 
@@ -157,7 +73,8 @@ efficiency of traffic fine management. It helps authorities store violation
 details digitally and allows quick access to fine records when required.
 </p>
 
-<h2>Key Features</h2>
+
+<h5 class="text-info mt-4">Key Features</h5>
 
 <ul>
 <li>Recording traffic violations and vehicle details</li>
@@ -167,7 +84,8 @@ details digitally and allows quick access to fine records when required.
 <li>Simple and user-friendly interface</li>
 </ul>
 
-<h2>Technologies Used</h2>
+
+<h5 class="text-info mt-4">Technologies Used</h5>
 
 <ul>
 <li>HTML – For designing the web pages</li>
@@ -175,7 +93,8 @@ details digitally and allows quick access to fine records when required.
 <li>JavaScript – For basic functionality</li>
 </ul>
 
-<h2>Conclusion</h2>
+
+<h5 class="text-info mt-4">Conclusion</h5>
 
 <p>
 The MVD Fine System helps automate the process of managing traffic fines. 
@@ -188,7 +107,13 @@ used to develop simple solutions for real-world problems.
 
 </div>
 
+</div>
+
+</div>
+
 </section>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>

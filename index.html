@@ -3,105 +3,45 @@
 <head>
 <title>Portfolio</title>
 
-<style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Segoe UI, sans-serif;
-}
-
-/* Full page */
-
-body{
-height:100vh;
-display:flex;
-background:black;
-color:white;
-}
-
-/* Left image section */
-
-.left{
-width:45%;
-height:100vh;
-}
-
-.left img{
-width:100%;
-height:100%;
-object-fit:cover;
-}
-
-/* Right content */
-
-.right{
-width:55%;
-display:flex;
-flex-direction:column;
-justify-content:center;
-padding-left:60px;
-background:#0a0a0a;
-}
-
-/* Name */
-
-.right h1{
-font-size:55px;
-color:#ffffff;
-margin-bottom:10px;
-}
-
-/* Subtitle */
-
-.right h2{
-font-size:25px;
-color:#9ca3af;
-margin-bottom:40px;
-}
-
-/* Navigation */
-
-.nav a{
-text-decoration:none;
-color:white;
-margin-right:20px;
-padding:10px 20px;
-border:1px solid #333;
-border-radius:20px;
-transition:0.3s;
-}
-
-.nav a:hover{
-background:white;
-color:black;
-}
-
-</style>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
 </head>
 
-<body>
+<body class="bg-light text-dark">
+<nav class="navbar navbar-expand-lg navbar-dark px-4" style="background-color:#8B4513;">
 
-<div class="left">
-<img src="v.jpg" alt="profile">
+  <a class="navbar-brand fw-bold" href="#">MyPortfolio</a>
+  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+  <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+    <div class="navbar-nav">
+      <a class="nav-link text-white" href="home.html">About</a>
+      <a class="nav-link text-white" href="education.html">Education</a>
+      <a class="nav-link text-white" href="skills.html">Skills</a>
+      <a class="nav-link text-white" href="projects.html">Projects</a>
+      <a class="nav-link text-white" href="contact.html">Contact</a>
+    </div>
+  </div>
+
+</nav>
+<div class="container-fluid">
+<div class="row">
+<div class="col-md-5 p-0">
+<img src="v.jpg" class="img-fluid w-100 vh-100 object-fit-cover" alt="profile">
+</div>
+<div class="col-md-7 d-flex flex-column justify-content-center bg-white ps-5">
+
+<h1 class="display-4 fw-bold">Vyshnavi K.J</h1>
+<h2 class="text-secondary">Computer Science Student</h2>
+
 </div>
 
-<div class="right">
-
-<h1>Vyshnavi K.J</h1>
-<h2>Computer Science Student</h2>
-
-<div class="nav">
-<a href="home.html">About</a>
-<a href="education.html">Education</a>
-<a href="skills.html">Skills</a>
-<a href="projects.html">Projects</a>
-<a href="contact.html">Contact</a>
 </div>
-
 </div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>
