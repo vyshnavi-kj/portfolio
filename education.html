@@ -1,64 +1,218 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Education</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Education — Vyshnavi K.J</title>
+  <meta name="description" content="Education background of Vyshnavi K.J — Integrated MCA student at DIST College.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    .edu-container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    .timeline-card {
+      padding: 1.75rem 2rem;
+    }
 
+    .timeline-tag {
+      display: inline-block;
+      margin-bottom: 0.75rem;
+    }
+
+    .timeline-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+      color: var(--text-primary);
+    }
+
+    .timeline-school {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--cyan-light);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .timeline-desc {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.75;
+    }
+
+    .timeline-date {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 500;
+      margin-top: 1rem;
+    }
+
+    .timeline-highlights {
+      margin-top: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    /* Section label above heading */
+    .eyebrow {
+      text-align: center;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--violet-light);
+      margin-bottom: 0.5rem;
+    }
+  </style>
 </head>
+<body>
 
-<body class="bg-light text-dark">
-<nav class="navbar navbar-expand-lg navbar-dark px-5" style="background-color:#8B4513;">
-<div class="container-fluid">
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
 
-<a class="navbar-brand fw-bold text-white" href="#">MyPortfolio</a>
-
-<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
-<span class="navbar-toggler-icon"></span>
-</button>
-
-<div class="collapse navbar-collapse justify-content-end" id="navMenu">
-<div class="navbar-nav">
-<a class="nav-link text-white" href="index.html">Home</a>
-<a class="nav-link text-white" href="education.html">Education</a>
-      <a class="nav-link text-white" href="skills.html">Skills</a>
-      <a class="nav-link text-white" href="projects.html">Projects</a>
-      <a class="nav-link text-white" href="contact.html">Contact</a>
-</div>
-</div>
-
-</div>
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="nav-brand">VKJ.</a>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html" class="nav-link">Home</a></li>
+    <li><a href="home.html" class="nav-link">About</a></li>
+    <li><a href="education.html" class="nav-link active">Education</a></li>
+    <li><a href="skills.html" class="nav-link">Skills</a></li>
+    <li><a href="projects.html" class="nav-link">Projects</a></li>
+    <li><a href="certificates.html" class="nav-link">Certificates</a></li>
+    <li><a href="contact.html" class="nav-link">Contact</a></li>
+  </ul>
 </nav>
-<section class="container py-5 text-center">
 
-<h1 class="text-primary mb-5">My Education</h1>
+<div class="page-wrapper">
+  <main class="section">
+    <p class="eyebrow">MY JOURNEY</p>
+    <h1 class="section-title">Education</h1>
+    <div class="divider"></div>
+    <p class="section-subtitle">
+      My academic background and learning milestones that shaped my technical foundation.
+    </p>
 
-<div class="row justify-content-center g-4">
+    <div class="edu-container">
+      <div class="timeline">
 
-<div class="col-md-5">
-<div class="card shadow h-100">
+        <!-- IMCA -->
+        <div class="timeline-item reveal">
+          <div class="glass-card timeline-card">
+            <div class="timeline-tag">
+              <span class="badge badge-violet"><i class="fa-solid fa-laptop-code"></i> &nbsp;Currently Pursuing</span>
+            </div>
+            <h2 class="timeline-title">Integrated Master of Computer Applications (MCA)</h2>
+            <div class="timeline-school">
+              <i class="fa-solid fa-building-columns"></i> De Paul Institute of Science and Technology, Angamaly
+            </div>
+            <p class="timeline-desc">
+              Currently pursuing an Integrated MCA program, focusing on a comprehensive curriculum of software engineering, web technologies, and database management. Eager to apply problem-solving skills in a professional IT environment. Current CGPA: 7.63
+            </p>
+            <div class="timeline-highlights">
+              <span class="badge badge-cyan">Software Development</span>
+              <span class="badge badge-violet">Databases</span>
+              <span class="badge badge-pink">Problem Solving</span>
+              <span class="badge badge-cyan">Front-End Development</span>
+            </div>
+            <div class="timeline-date">
+              <i class="fa-regular fa-calendar"></i>
+              Expected Graduation: 2027
+            </div>
+          </div>
+        </div>
 
-<div class="card-body">
+        <!-- Higher Secondary -->
+        <div class="timeline-item reveal reveal-delay-1">
+          <div class="glass-card timeline-card">
+            <div class="timeline-tag">
+              <span class="badge badge-cyan"><i class="fa-solid fa-check-circle"></i> &nbsp;Completed</span>
+            </div>
+            <h2 class="timeline-title">Higher Secondary Education (HSC)</h2>
+            <div class="timeline-school">
+              <i class="fa-solid fa-school"></i> St joseph hss chengal
+            </div>
+            <p class="timeline-desc">
+              Completed higher secondary education in the Bio-Maths stream, with a focus on Biology, Mathematics, and Physics. Developed a strong analytical and logical foundation that fueled my passion for programming and technology.
+            </p>
+            <div class="timeline-highlights">
+              <span class="badge badge-violet">Biology</span>
+              <span class="badge badge-cyan">Mathematics</span>
+              <span class="badge badge-pink">Physics</span>
+            </div>
+            <div class="timeline-date">
+              <i class="fa-regular fa-calendar"></i>
+              2019 — 2021
+            </div>
+          </div>
+        </div>
 
-<h4 class="card-title text-primary">Integrated MCA (IMCA)</h4>
+        <!-- Secondary -->
+        <div class="timeline-item reveal reveal-delay-2">
+          <div class="glass-card timeline-card">
+            <div class="timeline-tag">
+              <span class="badge badge-cyan"><i class="fa-solid fa-check-circle"></i> &nbsp;Completed</span>
+            </div>
+            <h2 class="timeline-title">Secondary School (SSLC)</h2>
+            <div class="timeline-school">
+              <i class="fa-solid fa-school"></i> St joseph girls school chengal
+            </div>
+            <p class="timeline-desc">
+              Completed secondary school education with excellent grades. Developed a strong academic foundation and an early interest in computers and problem-solving activities.
+            </p>
+            <div class="timeline-date">
+              <i class="fa-regular fa-calendar"></i>
+              2017 — 2019
+            </div>
+          </div>
+        </div>
 
-<p class="card-text text-secondary">
-Currently studying Integrated MCA<br>
-4th Year Student<br>
-College: DIST College
-</p>
+      </div><!-- /timeline -->
+    </div><!-- /edu-container -->
+  </main>
 
+  <footer class="footer">
+    <p>Designed & built with <span>♥</span> by <span>Vyshnavi K.J</span> &copy; 2025</p>
+  </footer>
 </div>
 
-</div>
-</div>
+<button id="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
 
-</div>
+<script>
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+    document.getElementById('back-to-top').classList.toggle('visible', window.scrollY > 400);
+  });
+  document.getElementById('navToggle').addEventListener('click', function() {
+    this.classList.toggle('open');
+    document.getElementById('navLinks').classList.toggle('open');
+  });
+  document.getElementById('back-to-top').addEventListener('click', () =>
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  );
 
-</section>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
 </body>
 </html>

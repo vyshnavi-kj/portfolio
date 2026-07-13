@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Certificates — Vyshnavi K.J</title>
+  <meta name="description" content="Certificates and achievements of Vyshnavi K.J — Internship, course completions and more.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+
+    /* ── Filter Tabs ── */
+    .filter-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+
+    .filter-btn {
+      padding: 0.5rem 1.3rem;
+      border-radius: 50px;
+      border: 1.5px solid var(--border-glass);
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: rgba(124, 58, 237, 0.15);
+      border-color: var(--violet-light);
+      color: var(--violet-light);
+    }
+
+    /* ── Certificate Card ── */
+    .cert-card {
+      padding: 0;
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .cert-img-wrap {
+      position: relative;
+      overflow: hidden;
+      background: rgba(255,255,255,0.03);
+      aspect-ratio: 16 / 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cert-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .cert-card:hover .cert-img-wrap img {
+      transform: scale(1.04);
+    }
+
+    /* Placeholder when no image */
+    .cert-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      background: linear-gradient(135deg, rgba(124,58,237,0.08), rgba(6,182,212,0.05));
+      min-height: 180px;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .cert-placeholder-icon {
+      font-size: 3rem;
+    }
+
+    .cert-placeholder-text {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* View overlay */
+    .cert-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(8, 8, 15, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: var(--transition);
+      backdrop-filter: blur(4px);
+    }
+    .cert-card:hover .cert-overlay { opacity: 1; }
+
+    .cert-overlay-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.6rem 1.3rem;
+      border-radius: 50px;
+      background: var(--gradient-btn);
+      color: #fff;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 600;
+      font-size: 0.88rem;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(124,58,237,0.4);
+    }
+
+    /* Card Body */
+    .cert-body {
+      padding: 1.25rem 1.5rem 1.5rem;
+    }
+
+    .cert-category {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .cert-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.35rem;
+      line-height: 1.4;
+    }
+
+    .cert-issuer {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .cert-date {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    /* ── Lightbox ── */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 1.5rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .lightbox.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .lightbox-inner {
+      position: relative;
+      max-width: 860px;
+      width: 100%;
+      animation: zoomIn 0.3s ease;
+    }
+    .lightbox-inner img {
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    }
+    .lightbox-placeholder {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border-glass);
+      border-radius: 12px;
+      aspect-ratio: 16 / 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      color: var(--text-muted);
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.95rem;
+    }
+    .lightbox-placeholder i { font-size: 3rem; color: var(--violet-light); }
+    .lightbox-close {
+      position: absolute;
+      top: -14px; right: -14px;
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+    .lightbox-close:hover { background: rgba(124,58,237,0.4); }
+
+    .lightbox-info {
+      text-align: center;
+      margin-top: 1rem;
+    }
+    .lightbox-info h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.25rem;
+    }
+    .lightbox-info p {
+      color: rgba(255,255,255,0.55);
+      font-size: 0.88rem;
+    }
+
+    @keyframes zoomIn {
+      from { transform: scale(0.9); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+
+    /* Hidden card for filtering */
+    .cert-card.hidden {
+      display: none;
+    }
+
+    /* Upload hint banner */
+    .upload-hint {
+      background: linear-gradient(135deg, rgba(124,58,237,0.1), rgba(6,182,212,0.07));
+      border: 1px dashed rgba(124,58,237,0.3);
+      border-radius: 16px;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+    .upload-hint i {
+      font-size: 1.3rem;
+      color: var(--violet-light);
+      flex-shrink: 0;
+    }
+    .upload-hint strong { color: var(--violet-light); }
+  </style>
+</head>
+<body>
+
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="nav-brand">VKJ.</a>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html" class="nav-link">Home</a></li>
+    <li><a href="home.html" class="nav-link">About</a></li>
+    <li><a href="education.html" class="nav-link">Education</a></li>
+    <li><a href="skills.html" class="nav-link">Skills</a></li>
+    <li><a href="projects.html" class="nav-link">Projects</a></li>
+    <li><a href="certificates.html" class="nav-link active">Certificates</a></li>
+    <li><a href="contact.html" class="nav-link">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="page-wrapper">
+  <main class="section">
+    <p style="text-align:center; font-family:'Outfit',sans-serif; font-size:0.82rem; font-weight:600; letter-spacing:2.5px; text-transform:uppercase; color:var(--violet-light); margin-bottom:0.5rem;">ACHIEVEMENTS</p>
+    <h1 class="section-title">Certificates</h1>
+    <div class="divider"></div>
+    <p class="section-subtitle">
+      Certifications, internships, and course completions that reflect my continuous learning journey.
+    </p>
+
+
+
+    <!-- Filter Tabs -->
+    <div class="filter-tabs">
+      <button class="filter-btn active" id="filter-all" onclick="filterCerts('all')">All</button>
+    </div>
+
+    <!-- Certificates Grid -->
+    <div class="grid-auto" id="certsGrid">
+
+      <!-- ── Certificate 2: Course Completion ── -->
+      <div class="glass-card cert-card reveal reveal-delay-1" data-category="course"
+           onclick="openLightbox('course-cert-1', 'Front-End Application Development using Angular', 'NeST Digital Academy', 'angular_cert.png')">
+        <div class="cert-img-wrap">
+          <img src="angular_cert.png" alt="Front-End Application Development using Angular Certificate">
+          <div class="cert-overlay">
+            <button class="cert-overlay-btn"><i class="fa-solid fa-expand"></i> View</button>
+          </div>
+        </div>
+        <div class="cert-body">
+          <div class="cert-category" style="color:var(--cyan-light);">
+            <i class="fa-solid fa-graduation-cap"></i> Course Completion
+          </div>
+          <h2 class="cert-title">Front-End Application Development using Angular</h2>
+          <div class="cert-issuer">
+            <i class="fa-solid fa-building"></i>
+            <span>NeST Digital Academy</span>
+          </div>
+          <div class="cert-date">
+            <i class="fa-regular fa-calendar"></i> Completed
+          </div>
+        </div>
+      </div>
+
+
+
+    </div><!-- /certsGrid -->
+  </main>
+
+  <footer class="footer">
+    <p>Designed & built with <span>♥</span> by <span>Vyshnavi K.J</span> &copy; 2025</p>
+  </footer>
+</div>
+
+<button id="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+<!-- ── Lightbox ── -->
+<div class="lightbox" id="lightbox" onclick="closeLightboxOnBg(event)">
+  <div class="lightbox-inner" id="lightboxInner">
+    <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <div id="lightboxContent"></div>
+    <div class="lightbox-info">
+      <h3 id="lightboxTitle"></h3>
+      <p id="lightboxIssuer"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Navbar
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+    document.getElementById('back-to-top').classList.toggle('visible', window.scrollY > 400);
+  });
+  document.getElementById('navToggle').addEventListener('click', function() {
+    this.classList.toggle('open');
+    document.getElementById('navLinks').classList.toggle('open');
+  });
+  document.getElementById('back-to-top').addEventListener('click', () =>
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  );
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Filter
+  function filterCerts(category) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('filter-' + category).classList.add('active');
+
+    document.querySelectorAll('.cert-card').forEach(card => {
+      if (category === 'all' || card.dataset.category === category) {
+        card.classList.remove('hidden');
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+  }
+
+  // Lightbox
+  function openLightbox(id, title, issuer, imgSrc) {
+    const lb = document.getElementById('lightbox');
+    const content = document.getElementById('lightboxContent');
+    document.getElementById('lightboxTitle').textContent = title;
+    document.getElementById('lightboxIssuer').textContent = issuer;
+
+    if (imgSrc) {
+      content.innerHTML = `<img src="${imgSrc}" alt="${title}">`;
+    } else {
+      content.innerHTML = `
+        <div class="lightbox-placeholder">
+          <i class="fa-solid fa-image"></i>
+          <p>Certificate image not yet added.<br>
+          <span style="font-size:0.82rem; color:var(--text-muted);">Add your image file to the portfolio folder and update the src attribute.</span></p>
+        </div>`;
+    }
+
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function closeLightboxOnBg(e) {
+    if (e.target === document.getElementById('lightbox')) closeLightbox();
+  }
+
+  // Keyboard close
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeLightbox();
+  });
+</script>
+</body>
+</html>

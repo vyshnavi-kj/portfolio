@@ -1,119 +1,349 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Projects</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects — Vyshnavi K.J</title>
+  <meta name="description" content="Projects by Vyshnavi K.J — MVD Fine System, Student Feedback Portal and more.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    .project-card {
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--gradient-btn);
+      border-radius: 20px 20px 0 0;
+    }
 
-<style>
-body{
-    background-image: url('car.jpg'); 
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-}
-</style>
+    .project-icon {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
 
+    .project-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      color: var(--text-primary);
+    }
+
+    .project-subtitle {
+      color: var(--violet-light);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 600;
+      font-size: 0.88rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .project-desc {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.8;
+      margin-bottom: 1.25rem;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Accordion / details section */
+    .project-details {
+      border-top: 1px solid var(--border-glass);
+      margin-top: 1.25rem;
+      padding-top: 1.25rem;
+    }
+
+    .detail-toggle {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: none;
+      border: none;
+      color: var(--cyan-light);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      padding: 0;
+      transition: var(--transition);
+      margin-bottom: 1rem;
+    }
+    .detail-toggle:hover { color: var(--violet-light); }
+    .detail-toggle i.chevron { transition: transform 0.3s ease; }
+    .detail-toggle.open i.chevron { transform: rotate(180deg); }
+
+    .detail-content {
+      display: none;
+      animation: fadeInDown 0.3s ease;
+    }
+    .detail-content.open { display: block; }
+
+    .detail-section { margin-bottom: 1rem; }
+    .detail-section h4 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .detail-section h4 i { color: var(--cyan-light); }
+    .detail-section ul { padding-left: 1.25rem; }
+    .detail-section ul li {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-bottom: 0.35rem;
+      list-style: disc;
+    }
+
+    .project-actions {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .coming-card {
+      border: 2px dashed var(--border-glass);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 200px;
+      background: transparent;
+      color: var(--text-muted);
+    }
+    .coming-card:hover {
+      border-color: var(--violet-light);
+      color: var(--violet-light);
+      background: rgba(124, 58, 237, 0.05);
+    }
+    .coming-card i { font-size: 2rem; margin-bottom: 0.75rem; }
+    .coming-card p { font-size: 0.88rem; }
+
+    /* Project 2 top bar — cyan variant */
+    .project-card.cyan-top::before {
+      background: linear-gradient(135deg, #06b6d4, #22d3ee);
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
 </head>
+<body>
 
-<body class="text-dark">
-<nav class="navbar navbar-expand-lg navbar-dark px-5" style="background-color:#8B4513;">
-<div class="container-fluid">
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
 
-<a class="navbar-brand fw-bold text-white" href="#">MyPortfolio</a>
-
-<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
-<span class="navbar-toggler-icon"></span>
-</button>
-
-<div class="collapse navbar-collapse justify-content-end" id="navMenu">
-<div class="navbar-nav">
-<a class="nav-link text-white" href="index.html">Home</a>
-<a class="nav-link text-white" href="education.html">Education</a>
-      <a class="nav-link text-white" href="skills.html">Skills</a>
-      <a class="nav-link text-white" href="projects.html">Projects</a>
-      <a class="nav-link text-white" href="contact.html">Contact</a>
-</div>
-</div>
-
-</div>
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="nav-brand">VKJ.</a>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html" class="nav-link">Home</a></li>
+    <li><a href="home.html" class="nav-link">About</a></li>
+    <li><a href="education.html" class="nav-link">Education</a></li>
+    <li><a href="skills.html" class="nav-link">Skills</a></li>
+    <li><a href="projects.html" class="nav-link active">Projects</a></li>
+    <li><a href="certificates.html" class="nav-link">Certificates</a></li>
+    <li><a href="contact.html" class="nav-link">Contact</a></li>
+  </ul>
 </nav>
-<section class="container py-5">
 
-<h1 class="text-primary text-center mb-5">My Project</h1>
+<div class="page-wrapper">
+  <main class="section">
+    <p style="text-align:center; font-family:'Outfit',sans-serif; font-size:0.82rem; font-weight:600; letter-spacing:2.5px; text-transform:uppercase; color:var(--violet-light); margin-bottom:0.5rem;">MY WORK</p>
+    <h1 class="section-title">Projects</h1>
+    <div class="divider"></div>
+    <p class="section-subtitle">
+      Real-world projects I've built to solve problems and sharpen my development skills.
+    </p>
 
-<div class="row justify-content-center">
+    <div class="grid-auto">
 
-<div class="col-md-10">
+      <!-- ── Project 1: MVD Fine System ── -->
+      <div class="glass-card project-card reveal">
+        <span class="project-icon">🚦</span>
+        <h2 class="project-title">MVD Fine System</h2>
+        <div class="project-subtitle">
+          <i class="fa-solid fa-star"></i> Mini Project
+        </div>
+        <p class="project-desc">
+          A web-based application to manage and track traffic violation fines for the Motor Vehicle Department (MVD). Simplifies recording violations, calculating fines, and maintaining digital offender records.
+        </p>
 
-<div class="card shadow">
+        <div class="project-tags">
+          <span class="badge badge-violet">ASP.NET</span>
+          <span class="badge badge-cyan">C#</span>
+          <span class="badge badge-pink">SQL Server</span>
+        </div>
 
-<div class="card-body">
+        <div class="project-actions">
+          <a href="#" class="btn-primary" id="mvd-github-btn" style="padding:0.65rem 1.25rem; font-size:0.88rem;">
+            <i class="fab fa-github"></i> GitHub
+          </a>
+          <a href="#" class="btn-outline" id="mvd-demo-btn" style="padding:0.65rem 1.25rem; font-size:0.88rem;">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+          </a>
+        </div>
 
-<h3 class="text-primary mb-3">Mini Project: MVD Fine System</h3>
+        <div class="project-details">
+          <button class="detail-toggle" id="toggleMVD" onclick="toggleDetails('mvdContent','toggleMVD')">
+            <i class="fa-solid fa-chevron-down chevron"></i>
+            <span class="toggle-label">View Project Details</span>
+          </button>
+          <div class="detail-content" id="mvdContent">
+            <div class="detail-section">
+              <h4><i class="fa-solid fa-bullseye"></i> Purpose</h4>
+              <p style="color:var(--text-secondary); font-size:0.9rem; line-height:1.75;">
+                A web-based traffic fine management system developed to manage and streamline the workflow for handling traffic violations.
+              </p>
+            </div>
+            <div class="detail-section">
+              <h4><i class="fa-solid fa-star"></i> Key Features</h4>
+              <ul>
+                <li>Modules for vehicle registration and fine management</li>
+                <li>Secure user authentication and efficient database management</li>
+                <li>Payment processing integration</li>
+                <li>Automated report generation</li>
+                <li>Streamlined workflow for managing traffic violations</li>
+              </ul>
+            </div>
+            <div class="detail-section">
+              <h4><i class="fa-solid fa-circle-check"></i> Outcome</h4>
+              <p style="color:var(--text-secondary); font-size:0.9rem; line-height:1.75;">
+                Implemented a complete web-based traffic fine management system with efficient database management and streamlined workflow.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
 
-<h5 class="text-info mt-4">Project Overview</h5>
+      <!-- ── Project 2: Student Feedback Portal ── -->
+      <div class="glass-card project-card cyan-top reveal reveal-delay-1">
+        <span class="project-icon">📋</span>
+        <h2 class="project-title">Student Feedback Portal</h2>
+        <div class="project-subtitle" style="color:var(--cyan-light);">
+          <i class="fa-solid fa-star"></i> Mini Project
+        </div>
+        <p class="project-desc">
+          A web-based student feedback management system that enables students to submit subject-wise feedback, faculty members to view feedback reports, and administrators to manage the portal.
+        </p>
 
-<p>
-The MVD Fine System is a web-based application developed to manage and track 
-traffic violation fines issued by the Motor Vehicle Department (MVD). 
-The main objective of this project is to simplify the process of recording 
-traffic violations, calculating fines, and maintaining records of offenders.
-</p>
+        <div class="project-tags">
+          <span class="badge badge-cyan">PHP</span>
+          <span class="badge badge-violet">MySQL</span>
+          <span class="badge badge-pink">HTML</span>
+          <span class="badge badge-cyan">CSS</span>
+        </div>
 
+        <div class="project-actions">
+          <a href="#" class="btn-primary" id="sfp-github-btn" style="padding:0.65rem 1.25rem; font-size:0.88rem; background: linear-gradient(135deg,#06b6d4,#0891b2);">
+            <i class="fab fa-github"></i> GitHub
+          </a>
+          <a href="#" class="btn-outline" id="sfp-demo-btn" style="padding:0.65rem 1.25rem; font-size:0.88rem; color:var(--cyan-light); border-color:var(--cyan-light);">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+          </a>
+        </div>
 
-<h5 class="text-info mt-4">Purpose of the Project</h5>
+        <div class="project-details">
+          <button class="detail-toggle" id="toggleSFP" onclick="toggleDetails('sfpContent','toggleSFP')" style="color:var(--cyan-light);">
+            <i class="fa-solid fa-chevron-down chevron"></i>
+            <span class="toggle-label">View Project Details</span>
+          </button>
+          <div class="detail-content" id="sfpContent">
+            <div class="detail-section">
+              <h4><i class="fa-solid fa-bullseye"></i> Purpose</h4>
+              <p style="color:var(--text-secondary); font-size:0.9rem; line-height:1.75;">
+                Enables efficient feedback collection and analysis through an intuitive interface for students, faculty, and administrators.
+              </p>
+            </div>
+            <div class="detail-section">
+              <h4><i class="fa-solid fa-star"></i> Key Features</h4>
+              <ul>
+                <li>Submit subject-wise feedback for students</li>
+                <li>Faculty portal to view feedback reports</li>
+                <li>Admin panel to manage students, faculty, courses, subjects, and feedback sessions</li>
+                <li>Secure user authentication</li>
+                <li>Database management for efficient data storage and retrieval</li>
+              </ul>
+            </div>
+            <div class="detail-section">
+              <h4><i class="fa-solid fa-circle-check"></i> Outcome</h4>
+              <p style="color:var(--text-secondary); font-size:0.9rem; line-height:1.75;">
+                Implemented a complete and secure student feedback management system with intuitive interfaces for all user roles.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
 
-<p>
-The purpose of the MVD Fine System is to reduce manual work and improve the 
-efficiency of traffic fine management. It helps authorities store violation 
-details digitally and allows quick access to fine records when required.
-</p>
+      <!-- Coming Soon Card -->
+      <div class="glass-card coming-card reveal reveal-delay-2">
+        <i class="fa-solid fa-hammer"></i>
+        <h3 style="font-size:1rem; font-weight:700; margin-bottom:0.5rem;">More Coming Soon</h3>
+        <p>New projects are in progress. Stay tuned!</p>
+      </div>
 
+    </div>
+  </main>
 
-<h5 class="text-info mt-4">Key Features</h5>
-
-<ul>
-<li>Recording traffic violations and vehicle details</li>
-<li>Displaying the amount of fine for different violations</li>
-<li>Maintaining a digital record of offenders</li>
-<li>Easy search and management of fine information</li>
-<li>Simple and user-friendly interface</li>
-</ul>
-
-
-<h5 class="text-info mt-4">Technologies Used</h5>
-
-<ul>
-<li>HTML – For designing the web pages</li>
-<li>CSS – For styling and layout</li>
-<li>JavaScript – For basic functionality</li>
-</ul>
-
-
-<h5 class="text-info mt-4">Conclusion</h5>
-
-<p>
-The MVD Fine System helps automate the process of managing traffic fines. 
-It improves accuracy, saves time, and makes it easier to maintain traffic 
-violation records. This project demonstrates how web technologies can be 
-used to develop simple solutions for real-world problems.
-</p>
-
+  <footer class="footer">
+    <p>Designed & built with <span>♥</span> by <span>Vyshnavi K.J</span> &copy; 2025</p>
+  </footer>
 </div>
 
-</div>
+<button id="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
 
-</div>
+<script>
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+    document.getElementById('back-to-top').classList.toggle('visible', window.scrollY > 400);
+  });
+  document.getElementById('navToggle').addEventListener('click', function() {
+    this.classList.toggle('open');
+    document.getElementById('navLinks').classList.toggle('open');
+  });
+  document.getElementById('back-to-top').addEventListener('click', () =>
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  );
 
-</div>
+  function toggleDetails(contentId, btnId) {
+    const content = document.getElementById(contentId);
+    const btn = document.getElementById(btnId);
+    content.classList.toggle('open');
+    btn.classList.toggle('open');
+    btn.querySelector('.toggle-label').textContent =
+      content.classList.contains('open') ? 'Hide Details' : 'View Project Details';
+  }
 
-</section>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
 </body>
 </html>
